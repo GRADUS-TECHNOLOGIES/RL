@@ -30,7 +30,13 @@ Se examinó código, configuración, plugins y árbol instalado. No se usa Fires
 
 Flowbite React se usaba para el menú de usuario, avatar y dos botones, además de plugins de Vite y Tailwind. Se sustituyeron por Radix UI Dropdown Menu y enlaces con clases equivalentes; se retiraron los plugins y paquetes `flowbite` y `flowbite-react`. El menú mantiene perfil, cierre de sesión, navegación por teclado y cierre por Escape. Se añadieron pruebas de regresión de componentes. La revisión visual en navegadores reales sigue pendiente.
 
-Las cuatro entradas altas restantes son `@grpc/grpc-js` (1.9.16; corregido en 1.13.6), `@firebase/firestore`, `@firebase/firestore-compat` y `firebase`, que propagan esa vulnerabilidad. No se ha encontrado una versión oficial compatible que elimine la cadena. No se desactiva ni exceptúa el gate de `npm audit`. Revisar las versiones concretas y resultados del runner antes de considerar producción.
+Las cuatro entradas altas restantes son `@grpc/grpc-js` (1.9.16; corregido en 1.13.6), `@firebase/firestore`, `@firebase/firestore-compat` y `firebase`, que propagan esa vulnerabilidad. En esa fase no se encontró una versión oficial compatible que eliminara la cadena. La excepción temporal posterior se describe a continuación.
+
+## Excepción temporal revisada el 30 de noviembre de 2026
+
+Firebase 13.4.0 todavía declara `@firebase/firestore` con gRPC `~1.9.0`. Se mantiene Firebase 12.19.0 para no introducir una actualización mayor sin pruebas; el lockfile conserva `@firebase/firestore` 4.17.2, `@firebase/firestore-compat` 0.4.14 y `@grpc/grpc-js` 1.9.16. Las cuatro entradas altas provienen de GHSA-m9gg-hp2v-232j; GHSA-f596-whhp-79r4 es un aviso adicional bajo del mismo paquete. El riesgo residual es relevante si Firestore/gRPC vulnerable entra en una ruta ejecutable.
+
+CI ejecuta `npm audit` y publica el informe completo. Una excepción estricta hasta el **8 de diciembre de 2026 a las 00:00 UTC** permite exclusivamente esos cuatro resultados, versiones, cadenas y avisos; bloquea hallazgos altos adicionales, críticas, errores de auditoría o cambios no revisados. El build falla si Firestore o gRPC entra en un chunk del navegador, y el contenedor se inspecciona para rechazar Firestore o gRPC anterior a 1.13.6. La excepción no cubre otras vulnerabilidades y no elimina las alertas moderadas existentes de Tiptap. Revisar antes del vencimiento una solución oficial compatible de Firebase y actualizar las dependencias tras pruebas de autenticación, almacenamiento y editor.
 
 ## Pruebas y límites
 
