@@ -68,11 +68,18 @@ export default function InstitutionalBanner() {
                             className="w-full h-full object-cover"
                         />
                     ) : (
-                        <img
-                            src={banner.mediaUrl}
-                            alt={banner.title}
-                            className="w-full h-full object-cover"
-                        />
+                        <a
+                            href={banner.linkUrl}
+                            target="_blank"
+                            rel="noopener noreferrer sponsored"
+                            className="block w-full h-full"
+                        >
+                            <img
+                                src={banner.mediaUrl}
+                                alt={banner.title}
+                                className="w-full h-full object-cover"
+                            />
+                        </a>
                     )}
                 </div>
 
